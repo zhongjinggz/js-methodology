@@ -1,3 +1,9 @@
+#Mac
+.DS_Store
+
+#local storage file
+jest-storage
+
 # Logs
 logs
 *.log
