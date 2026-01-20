@@ -21,7 +21,7 @@ function newLiNa() {
 }
 
 // 前面的代码，有“重复代码”的坏味道。通过提炼函数来抽取公共代码。
-function newPerson(name) {
+function oldPerson(name) {
     const person = {};
     person.name = name;
     person.introduce = function () {
@@ -32,7 +32,21 @@ function newPerson(name) {
 
 // 这是，不仅提炼了重复代码，还提炼了“Person”类的抽象。但是 introduce() 方法的实现，
 // 虽然在代码角度没有重复，但在运行时，会占用双倍内存。为了解决这个问题，可以将这个方法做成共享的。
+function introduce_(me) {
+    return '大家好，我是' + me.name;
+}
+
+function newPerson(name) {
+    const person = {};
+    person.name = name;
+    person.introduce__ = introduce_;
+    return person;
+}
 
 
 
-module.exports = {newLiHuowang, newLiNa , newPerson};
+module.exports = {newLiHuowang, 
+    newLiNa , 
+    oldPerson,
+    newPerson
+};
