@@ -1,23 +1,38 @@
 'use strict';
 // 首先创建一个叫做“李火旺”的对象。
+// 假设还没有发明 ‘this’， 这里引入了一个闭包（liHuowang）来表示对象本身
 function newLiHuowang() {
     const liHuowang = {};
     liHuowang.name = '李火旺';
     liHuowang.introduce = function () {
-        return '大家好，我是' + this.name;
+        return '大家好，我是' + liHuowang.name;
     }
     return liHuowang;
 }
 
 // 然后再创建一个叫做“李娜”的对象。第一个想法就是“拷贝粘贴”上个函数。
 function newLiNa() {
-    const liNana = {};
-    liNana.name = '李娜';
-    liNana.introduce = function () {
-        return '大家好，我是' + this.name;
+    const liNa = {};
+    liNa.name = '李娜';
+    liNa.introduce = function () {
+        return '大家好，我是' + liNa.name;
     }
-    return liNana;
+    return liNa;
 }
 
+// 前面的代码，有“重复代码”的坏味道。通过提炼函数来抽取公共代码。
+function newPerson(name) {
+    const person = {};
+    person.name = name;
+    person.introduce = function () {
+        return '大家好，我是' + person.name;
+    }
+    return person;
+}
 
-module.exports = {newLiHuowang, newLiNa };
+// 这是，不仅提炼了重复代码，还提炼了“Person”类的抽象。但是 introduce() 方法的实现，
+// 虽然在代码角度没有重复，但在运行时，会占用双倍内存。为了解决这个问题，可以将这个方法做成共享的。
+
+
+
+module.exports = {newLiHuowang, newLiNa , newPerson};
