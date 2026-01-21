@@ -32,21 +32,42 @@ function oldPerson(name) {
 
 // 这是，不仅提炼了重复代码，还提炼了“Person”类的抽象。但是 introduce() 方法的实现，
 // 虽然在代码角度没有重复，但在运行时，会占用双倍内存。为了解决这个问题，可以将这个方法做成共享的。
-function introduce_(me) {
-    return '大家好，我是' + me.name;
+// function introduce_(me) {
+//     return '大家好，我是' + me.name;
+// }
+// function newPerson(name) {
+//     const person = {};
+//     person.name = name;
+//     person.introduce = introduce_;
+//     return person;
+// }
+
+// 将方法和构造器整合起来，通过匿名方法返回构造器
+const newPerson = (function () {
+    function introduce_(me) {
+        return '大家好，我是' + me.name;
+    }
+    return function (name) {
+        const person = {};
+        person.name = name;
+        person.introduce = introduce_;
+        return person;
+    }
+})();
+
+function doHomework_(me) {
+    return me.introduce(me) + ', 正在做作业';
 }
 
-function newPerson(name) {
-    const person = {};
-    person.name = name;
-    person.introduce__ = introduce_;
-    return person;
+function newStudent(name) {
+    const student = newPerson(name);
+    student.doHomework = doHomework_;
+    return student;
 }
-
-
 
 module.exports = {newLiHuowang, 
     newLiNa , 
     oldPerson,
-    newPerson
+    newPerson,
+    newStudent
 };
