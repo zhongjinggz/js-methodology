@@ -21,53 +21,55 @@ function newLiNa() {
 }
 
 // 前面的代码，有“重复代码”的坏味道。通过提炼函数来抽取公共代码。
-function oldPerson(name) {
+function newPerson1(name) {
     const person = {};
     person.name = name;
     person.introduce = function () {
-        return '大家好，我是' + person.name;
+        return '大家好，我是' + name;
     }
     return person;
 }
 
 // 这是，不仅提炼了重复代码，还提炼了“Person”类的抽象。但是 introduce() 方法的实现，
 // 虽然在代码角度没有重复，但在运行时，会占用双倍内存。为了解决这个问题，可以将这个方法做成共享的。
-// function introduce_(me) {
-//     return '大家好，我是' + me.name;
-// }
-// function newPerson(name) {
-//     const person = {};
-//     person.name = name;
-//     person.introduce = introduce_;
-//     return person;
-// }
+function introduce_(me) {
+    return '大家好，我是' + me.name;
+}
+function newPerson2(name) {
+    const person = {};
+    person.name = name;
+    person.introduce = function () {
+        return introduce_(person);
+    }
+    person.whichIntroduce = introduce_;
+    return person;
+}
 
 // 将方法和构造器整合起来，通过匿名方法返回构造器
-const newPerson = (function () {
-    function introduce_(me) {
-        return '大家好，我是' + me.name;
-    }
-    return function (name) {
-        const person = {};
-        person.name = name;
-        person.introduce = introduce_;
-        return person;
-    }
-})();
+// const newPerson = (function () {
+//     function introduce_(me) {
+//         return '大家好，我是' + me.name;
+//     }
+//     return function (name) {
+//         const person = {};
+//         person.name = name;
+//         person.introduce = introduce_;
+//         return person;
+//     }
+// })();
 
-function doHomework_(me) {
-    return me.introduce(me) + ', 正在做作业';
-}
+// function doHomework_(me) {
+//     return me.introduce(me) + ', 正在做作业';
+// }
 
-function newStudent(name) {
-    const student = newPerson(name);
-    student.doHomework = doHomework_;
-    return student;
-}
+// function newStudent(name) {
+//     const student = newPerson(name);
+//     student.doHomework = doHomework_;
+//     return student;
+// }
 
 module.exports = {newLiHuowang, 
     newLiNa , 
-    oldPerson,
-    newPerson,
-    newStudent
+    newPerson1,
+    newPerson2
 };

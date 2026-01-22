@@ -1,8 +1,7 @@
 const { newLiHuowang,
    newLiNa,
-   oldPerson,
-   newPerson,
-   newStudent
+   newPerson1,
+   newPerson2
  } = require('../person.js');
 
 test('创建了"李火旺“对象', () => {
@@ -17,27 +16,40 @@ test('创建了"李娜"对象', () => {
    expect(result.introduce()).toBe('大家好，我是李娜');
 })
 
-test('通过 newPerson() 创建‘高志坚"对象"', () => { 
-   const p1 = newPerson('高志坚');
+test('通过 newPerson1() 创建‘高志坚"对象"', () => { 
+   const p1 = newPerson1('高志坚');
    expect(p1.name).toBe('高志坚');
-   expect(p1.introduce(p1)).toBe('大家好，我是高志坚');
+   expect(p1.introduce()).toBe('大家好，我是高志坚');
 })
 
 test('两个人的 introduce 方法占用两份内存', () => { 
-   const p1 = oldPerson('高志坚');
-   const p2 = oldPerson('高志坚');
+   const p1 = newPerson1('高志坚');
+   const p2 = newPerson1('高志坚');
    expect(p1.introduce).not.toBe(p2.introduce);
 })
 
-test('两个人共享同一个 introduce 方法', () => { 
-   const p1 = newPerson('高志坚');
-   const p2 = newPerson('狗娃');
-   expect(p1.introduce).toBe(p2.introduce);
-   expect(p1.introduce(p1)).toBe('大家好，我是高志坚');
-    expect(p1.introduce(p1)).toBe('大家好，我是高志坚');
+test('通过 newPerson2() 创建"李岁"对象', () => { 
+   const p1 = newPerson2('李岁');
+   expect(p1.name).toBe('李岁');
+   expect(p1.introduce()).toBe('大家好，我是李岁');
+   
+   p1.name = '岁岁';
+   expect(p1.introduce()).toBe('大家好，我是岁岁');
 })
 
-test('学生做功课', () => { 
-   const student = newStudent('高志坚');
-   expect(student.doHomework(student)).toBe('大家好，我是高志坚, 正在做作业');
+
+test('两个人共享同一个 introduce 方法', () => { 
+   const p1 = newPerson2('杨小孩');
+   const p2 = newPerson2('狗娃');
+   expect(p1.whichIntroduce).toBe(p2.whichIntroduce);
 })
+
+// test('学生做功课', () => { 
+//    const student = newStudent('高志坚');
+//    expect(student.doHomework(student)).toBe('大家好，我是高志坚, 正在做作业');
+// })
+
+// test('学生介绍自己', () => { 
+//    const student = newStudent('诸葛渊');
+//    expect(student.introduce(student)).toBe('大家好，我是诸葛渊');
+// })
