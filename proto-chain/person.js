@@ -20,7 +20,7 @@ function newLiNa() {
     return liNa;
 }
 
-// 前面的代码，有“重复代码”的坏味道。通过提炼函数来抽取公共代码。
+// 前面的代码，有“重复代码”的坏味道。通过提炼函数来抽取公共代码。这个公共函数，隐含了Person“类”的概念
 function newPerson1(name) {
     const person = {};
     person.name = name;
@@ -43,6 +43,49 @@ function newPerson2(name) {
     }
     person.whichIntroduce = introduce_;
     return person;
+}
+
+// 我希望能够修改 introduce() 方法的实现后，能够影响所有对象实例。上面的方法无法做到。
+// 这时需要引入新的间接对象。这个对象表示了“人”这个类的原初型，简称”“原型”（prototype）
+// 简写为 __myProto__ (javascript 中有一个 __proto__, 为了避免冲突，这里命名为 __myProto__)
+const personPrototype = {
+    introduce(me) {
+        return '大家好，我是' + me.name;
+    }
+};
+function newPerson3(name) {
+    const person = {};
+    person.name = name;
+    person.__myProto__ = personPrototype;
+    person.introduce = function () {
+        return person.__myProto__.introduce(person);
+    }
+    return person;
+}
+
+// 假如对象有很多方法，每个都要套一个壳，过于繁琐。可以使用代理进行包装，上溯原型
+// 用 Proxy 包装 person，拦截对任何方法都调用
+function newPerson4(name) {
+    const person = {};
+    person.name = name;
+    person.__myProto__ = personPrototype;
+
+    proxy = new Proxy(person, {
+        get(obj, name, receiver) {
+            const value = Reflect.get(obj, name, receiver);
+            if (value === undefined) {
+                return function (...args) {
+                    return obj.__myProto__[name](obj, args);
+                }
+            } else {
+                return value;
+            }
+
+        }
+
+    })
+
+    return proxy;
 }
 
 // 将方法和构造器整合起来，通过匿名方法返回构造器
@@ -68,8 +111,11 @@ function newPerson2(name) {
 //     return student;
 // }
 
-module.exports = {newLiHuowang, 
-    newLiNa , 
+module.exports = {
+    newLiHuowang,
+    newLiNa,
     newPerson1,
-    newPerson2
+    newPerson2,
+    newPerson3,
+    newPerson4
 };
