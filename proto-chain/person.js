@@ -65,22 +65,39 @@ function newPerson3(name) {
 
 // 假如对象有很多方法，每个都要套一个壳，过于繁琐。可以使用代理进行包装，上溯原型
 // 用 Proxy 包装 person，拦截对任何方法都调用
+const personPrototype4 = {
+    introduce(me) {
+        return '大家好，我是' + me.name;
+    },
+    nationality: '中国'
+};
 function newPerson4(name) {
     const person = {};
     person.name = name;
-    person.__myProto__ = personPrototype;
+    person.__myProto__ = personPrototype4;
 
     proxy = new Proxy(person, {
         get(obj, name, receiver) {
             const value = Reflect.get(obj, name, receiver);
             if (value === undefined) {
-                return function (...args) {
-                    return obj.__myProto__[name](obj, args);
+                const prop = obj.__myProto__[name];
+                if (prop !== undefined) {
+                    if (typeof prop === 'function') {
+                        return function (...args) {
+                            return prop(obj, args);
+                        }
+                    } else {
+                        return prop;
+                    }
+                } else {
+                    return undefined;
                 }
-            } else {
-                return value;
+            } else if (typeof value === 'function') {
+                return function (...args) {
+                    return value.apply(obj, args);
+                }
             }
-
+            return value;
         }
 
     })
@@ -88,6 +105,44 @@ function newPerson4(name) {
     return proxy;
 }
 
+const animalPrototype = {
+    roar(me) {
+        return me.name + '嗷嗷叫';
+    },
+};
+function newAnimal(name) {
+    const animal = {};
+    animal.name = name;
+    animal.__myProto__ = animalPrototype;
+
+    proxy = new Proxy(animal, {
+        get(obj, name, receiver) {
+            const value = Reflect.get(obj, name, receiver);
+            if (value === undefined) {
+                const prop = obj.__myProto__[name];
+                if (prop !== undefined) {
+                    if (typeof prop === 'function') {
+                        return function (...args) {
+                            return prop(obj, args);
+                        }
+                    } else {
+                        return prop;
+                    }
+                } else {
+                    return undefined;
+                }
+            } else if (typeof value === 'function') {
+                return function (...args) {
+                    return value.apply(obj, args);
+                }
+            }
+            return value;
+        }
+
+    })
+
+    return proxy;
+}
 // 将方法和构造器整合起来，通过匿名方法返回构造器
 // const newPerson = (function () {
 //     function introduce_(me) {
@@ -117,5 +172,6 @@ module.exports = {
     newPerson1,
     newPerson2,
     newPerson3,
-    newPerson4
+    newPerson4,
+    newAnimal 
 };

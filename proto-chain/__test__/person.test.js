@@ -3,7 +3,8 @@ const { newLiHuowang,
    newPerson1,
    newPerson2,
    newPerson3,
-   newPerson4
+   newPerson4,
+   newAnimal 
 } = require('../person.js');
 
 test('创建了"李火旺“对象', () => {
@@ -63,8 +64,27 @@ test('修改 introduce() 方法，可以影响所有对象', () => {
 
 test('通过代理访问原型上的方法', () => {
    const p = new newPerson4('吕状元'); 
+   expect(p.introduce()).toBe('大家好，我是吕状元');
+ })
+
+ test('通过代理访问原型上的字段', () => {
+   const p = new newPerson4('吕状元'); 
+   expect(p.nationality).toBe('中国');
+ })
+
+ test('覆盖原型上的方法', () => { 
+   const p = new newPerson4('吕状元');
+   p.introduce = function () {
+      return '诸君安好，仆' + this.name;
+   }
    expect(p.introduce()).toBe('诸君安好，仆吕状元');
  })
+
+ test('创建具有原型的动物对象', () => { 
+   const animal = newAnimal('大老虎');
+   expect(animal.roar()).toBe('大老虎嗷嗷叫');
+ })
+
 
 // test('学生做功课', () => { 
 //    const student = newStudent('高志坚');
