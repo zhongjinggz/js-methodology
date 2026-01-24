@@ -94,7 +94,7 @@ function newPerson4(name) {
                 }
             } else if (typeof value === 'function') {
                 return function (...args) {
-                    return value.apply(obj, args);
+                    return value(obj, args);
                 }
             }
             return value;
@@ -133,7 +133,7 @@ function newAnimal(name) {
                 }
             } else if (typeof value === 'function') {
                 return function (...args) {
-                    return value.apply(obj, args);
+                    return value(obj, args);
                 }
             }
             return value;

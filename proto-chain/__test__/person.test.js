@@ -74,8 +74,8 @@ test('通过代理访问原型上的方法', () => {
 
  test('覆盖原型上的方法', () => { 
    const p = new newPerson4('吕状元');
-   p.introduce = function () {
-      return '诸君安好，仆' + this.name;
+   p.introduce = function (me) {
+      return '诸君安好，仆' + me.name;
    }
    expect(p.introduce()).toBe('诸君安好，仆吕状元');
  })
