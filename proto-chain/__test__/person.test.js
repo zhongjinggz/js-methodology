@@ -7,6 +7,7 @@ const { newLiHuowang,
    newAnimal 
 } = require('../person.js');
 
+
 test('创建了"李火旺“对象', () => {
    const result = newLiHuowang();
    expect(result.name).toBe('李火旺');
