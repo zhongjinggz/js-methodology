@@ -1,12 +1,22 @@
-const { newLiHuowang,
+//const { newLiHuowang,
+   //newLiNa,
+   //newPerson1,
+   //newPerson2,
+   ////newPerson3,
+   //newPerson4,
+   //newAnimal 
+//} = require('../person.js');
+
+import {test, expect } from 'vitest';
+
+import { newLiHuowang,
    newLiNa,
    newPerson1,
    newPerson2,
    newPerson3,
    newPerson4,
    newAnimal 
-} = require('../person.js');
-
+} from '../person.js';
 
 test('创建了"李火旺“对象', () => {
    const result = newLiHuowang();

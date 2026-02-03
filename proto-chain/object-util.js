@@ -74,7 +74,7 @@ function newConstructor(initializer, prototype) {
     const constructor = function (...args) {
         const obj = initializer(...args);
         obj.__myProto__ = prototype;
-        proxy = new Proxy(obj, handler)
+        const proxy = new Proxy(obj, handler)
         return proxy;
     }
     return constructor;
@@ -106,9 +106,15 @@ function newObject(constructor, ...args) {
     return result;
 }
 
-module.exports = {
+//module.exports = {
+    //newConstructor,
+    //newObject1,
+    //createWithPrototypeOnly,
+    //newObject
+//};
+export  {
     newConstructor,
     newObject1,
     createWithPrototypeOnly,
     newObject
-};
+}

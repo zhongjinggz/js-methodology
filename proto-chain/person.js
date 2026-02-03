@@ -76,7 +76,7 @@ function newPerson4(name) {
     person.name = name;
     person.__myProto__ = personPrototype4;
 
-    proxy = new Proxy(person, {
+    const proxy = new Proxy(person, {
         get(obj, name, receiver) {
             const value = Reflect.get(obj, name, receiver);
             if (value === undefined) {
@@ -115,7 +115,7 @@ function newAnimal(name) {
     animal.name = name;
     animal.__myProto__ = animalPrototype;
 
-    proxy = new Proxy(animal, {
+    const proxy = new Proxy(animal, {
         get(obj, name, receiver) {
             const value = Reflect.get(obj, name, receiver);
             if (value === undefined) {
@@ -166,7 +166,16 @@ function newAnimal(name) {
 //     return student;
 // }
 
-module.exports = {
+//module.exports = {
+    //newLiHuowang,
+    //newLiNa,
+    //newPerson1,
+    //newPerson2,
+    //newPerson3,
+    //newPerson4,
+    //newAnimal 
+//};
+export {
     newLiHuowang,
     newLiNa,
     newPerson1,
@@ -174,4 +183,4 @@ module.exports = {
     newPerson3,
     newPerson4,
     newAnimal 
-};
+}

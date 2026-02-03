@@ -1,8 +1,17 @@
-const { newConstructor,
+//const { newConstructor,
+   //newObject1,
+   //createWithPrototypeOnly,
+   //newObject 
+//} = require('../object-util.js');
+
+import {test, expect } from 'vitest';
+
+import  { newConstructor,
    newObject1,
    createWithPrototypeOnly,
    newObject 
-} = require('../object-util.js');
+} from '../object-util.js';
+
 
 
 
@@ -56,7 +65,7 @@ test('利用 newObject 创建了"李火旺“对象', () => {
       me.name = name;
    }
 
-   prototype = {
+   const prototype = {
       introduce: function (me) {
          return `大家好，我是${me.name}`;
       },
