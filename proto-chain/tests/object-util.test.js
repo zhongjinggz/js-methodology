@@ -10,9 +10,7 @@ import  { newConstructor,
    newObject1,
    createWithPrototypeOnly,
    newObject 
-} from '../object-util.js';
-
-
+} from '../src/object-util.js';
 
 
 test('利用 newConstructor 创建了"李火旺“对象', () => {

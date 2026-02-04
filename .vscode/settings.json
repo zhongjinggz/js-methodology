@@ -1,0 +1,26 @@
+{
+    // 启用 Vitest
+    "vitest.enable": true,
+    // 指定 Vitest 命令（根据你的项目配置）
+    "vitest.commandLine": "pnpm test",
+    // 监视模式
+    "vitest.watch": true,
+    // 测试文件匹配模式
+    "vitest.include": [
+        "**/*.{test,spec}.{js,ts,jsx,tsx}"
+    ],
+    // 排除的文件
+    "vitest.exclude": [
+        "**/node_modules/**",
+        "**/dist/**"
+    ],
+    // 自动运行测试
+    "vitest.autoRun": "on-save", // 可选: off, on-save
+    // 在编辑器中显示测试状态
+    "vitest.showFailMessages": true,
+    // 测试覆盖率
+    "vitest.coverage": {
+        "enabled": false,
+        "provider": "istanbul"
+    }
+}
